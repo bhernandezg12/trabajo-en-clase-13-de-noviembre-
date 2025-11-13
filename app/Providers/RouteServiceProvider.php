@@ -14,8 +14,9 @@ class RouteServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Rate limiter: 10 peticiones por minuto
         RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+            return Limit::perMinute(10)->by($request->ip());
         });
 
         $this->routes(function () {

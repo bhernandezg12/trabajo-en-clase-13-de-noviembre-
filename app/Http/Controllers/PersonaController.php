@@ -7,34 +7,29 @@ use Illuminate\Http\Request;
 
 class PersonaController extends Controller
 {
-    // Obtener todas las personas
+    /**
+     * Obtener todas las personas (solo nombre y estudios)
+     */
     public function index()
     {
-        $personas = Persona::all();
+        $personas = Persona::select('id', 'nombre', 'estudios')->get();
         
-        return response()->json([
-            'success' => true,
-            'message' => 'Personas obtenidas correctamente',
-            'data' => $personas
-        ], 200);
+        return response()->json($personas, 200);
     }
 
-    // Obtener una persona específica
+    /**
+     * Obtener una persona específica por ID
+     */
     public function show($id)
     {
-        $persona = Persona::find($id);
+        $persona = Persona::select('id', 'nombre', 'estudios')->find($id);
         
         if (!$persona) {
             return response()->json([
-                'success' => false,
-                'message' => 'Persona no encontrada'
+                'error' => 'Persona no encontrada'
             ], 404);
         }
         
-        return response()->json([
-            'success' => true,
-            'data' => $persona
-        ], 200);
+        return response()->json($persona, 200);
     }
 }
-
